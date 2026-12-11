@@ -1,0 +1,12 @@
+name: Extract RST
+on: [workflow_dispatch]
+jobs:
+  extract:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: .\SetupRST.exe -extractdrivers .\drivers
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rst-drivers
+          path: drivers
