@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#080c12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Hand Filter Portal</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <video id="video" playsinline muted autoplay></video>
+    <canvas id="canvas"></canvas>
+
+    <!-- Top status HUD -->
+    <header class="hud-top">
+      <div class="status-pill" id="statusPill">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusText">Ready</span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="bothHandsBtn" title="Toggle two-hand only mode">2H</button>
+        <button class="icon-btn" id="flipBtn" title="Switch front/back camera">⇄</button>
+      </div>
+    </header>
+
+    <!-- Landing overlay before camera starts -->
+    <div class="overlay" id="startOverlay">
+      <div class="card">
+        <h1>Hand Filter Portal</h1>
+        <p>Frame a live filter between your <strong>thumbs &amp; index fingers</strong>. Use both hands for a 4-corner portal, or pinch thumb + middle finger to switch filters.</p>
+        <button class="primary-btn" id="startBtn">Start Camera</button>
+        <p class="hint" id="loadHint">Runs 100% on-device. First load caches the hand model for offline use.</p>
+      </div>
+    </div>
+
+    <!-- Bottom controls -->
+    <footer class="hud-bottom" id="controls" hidden>
+      <div class="filter-strip" id="filterStrip" role="tablist" aria-label="Filters"></div>
+      <div class="action-row">
+        <span class="fps-badge" id="fpsBadge">-- FPS</span>
+        <button class="capture-btn" id="captureBtn" aria-label="Capture photo"></button>
+        <span class="filter-count" id="filterCount">1/12</span>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

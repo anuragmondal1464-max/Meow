@@ -1,0 +1,11 @@
+{
+  "name": "Hand Filter Portal",
+  "short_name": "HandPortal",
+  "description": "Real-time two-hand thumb & index finger filter portal PWA.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080c12",
+  "theme_color": "#080c12",
+  "icons": []
+}
